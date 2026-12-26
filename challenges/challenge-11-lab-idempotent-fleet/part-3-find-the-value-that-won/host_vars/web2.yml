@@ -1,0 +1,3 @@
+---
+# web2 runs the repair booking page next to the shop, so it listens on its own port.
+shop_port: 8030

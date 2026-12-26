@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 268" width="640" height="268" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif" fill="currentColor">
+  <title id="t">shop_port on web2 in each place, and the value the play used</title>
+  <desc id="d">roles/bikeshop/defaults/main.yml: 8000 port. group_vars/all.yml: 8010 port. group_vars/web.yml: 8020 port. host_vars/web2.yml: 8030 port. debug on web2 (the winner): 8030 port. debug on web1: 8020 port</desc>
+  <text x="0" y="24" font-size="17" font-weight="600">shop_port on web2 in each place, and the value the play used</text>
+  <text x="240" y="65" text-anchor="end" font-size="14">roles/bikeshop/defaults/main.yml</text>
+  <rect x="256" y="51" width="278" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="256" y="51" width="277.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="66" font-size="14">8000 port</text>
+  <text x="240" y="99" text-anchor="end" font-size="14">group_vars/all.yml</text>
+  <rect x="256" y="85" width="278" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="256" y="85" width="277.3" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="100" font-size="14">8010 port</text>
+  <text x="240" y="133" text-anchor="end" font-size="14">group_vars/web.yml</text>
+  <rect x="256" y="119" width="278" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="256" y="119" width="277.7" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="134" font-size="14">8020 port</text>
+  <text x="240" y="167" text-anchor="end" font-size="14">host_vars/web2.yml</text>
+  <rect x="256" y="153" width="278" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="256" y="153" width="278.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="168" font-size="14">8030 port</text>
+  <text x="240" y="201" text-anchor="end" font-size="14">debug on web2 (the winner)</text>
+  <rect x="256" y="187" width="278" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="256" y="187" width="278.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="202" font-size="14">8030 port</text>
+  <text x="240" y="235" text-anchor="end" font-size="14">debug on web1</text>
+  <rect x="256" y="221" width="278" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="256" y="221" width="277.7" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="236" font-size="14">8020 port</text>
+</svg>

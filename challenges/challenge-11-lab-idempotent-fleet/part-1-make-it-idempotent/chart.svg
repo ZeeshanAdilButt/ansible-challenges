@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif" fill="currentColor">
+  <title id="t">Tasks that reported changed, first and second run</title>
+  <desc id="d">web1, first run: 4 tasks. web2, first run: 4 tasks. web1, second run: 0 tasks. web2, second run: 0 tasks</desc>
+  <text x="0" y="24" font-size="17" font-weight="600">Tasks that reported changed, first and second run</text>
+  <text x="140" y="65" text-anchor="end" font-size="14">web1, first run</text>
+  <rect x="156" y="51" width="378" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="156" y="51" width="378.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="66" font-size="14">4 tasks</text>
+  <text x="140" y="99" text-anchor="end" font-size="14">web2, first run</text>
+  <rect x="156" y="85" width="378" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="156" y="85" width="378.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="100" font-size="14">4 tasks</text>
+  <text x="140" y="133" text-anchor="end" font-size="14">web1, second run</text>
+  <rect x="156" y="119" width="378" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="156" y="119" width="0.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="134" font-size="14">0 tasks</text>
+  <text x="140" y="167" text-anchor="end" font-size="14">web2, second run</text>
+  <rect x="156" y="153" width="378" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="156" y="153" width="0.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="168" font-size="14">0 tasks</text>
+</svg>

@@ -1,0 +1,28 @@
+---
+# Given. Do not edit. It puts the two shop scripts on the web hosts, as the desktop lab does when it starts.
+# shop-migrate changes data each time it runs and leaves a marker file. shop-check only reads the config.
+- name: Give the web hosts the two shop scripts
+  hosts: web
+  become: true
+  gather_facts: false
+  tasks:
+    - name: The migration script is in place
+      ansible.builtin.copy:
+        dest: /usr/local/bin/shop-migrate
+        mode: "0755"
+        content: |
+          #!/bin/sh
+          # Adds the loans table to the shop database. Safe to run once only.
+          set -e
+          mkdir -p /var/lib/shop
+          echo "added the loans table" >> /var/log/shop-migrate.log
+          touch /var/lib/shop/schema-v2
+
+    - name: The check script is in place
+      ansible.builtin.copy:
+        dest: /usr/local/bin/shop-check
+        mode: "0755"
+        content: |
+          #!/bin/sh
+          # Reads the shop config and says if it is usable. Changes nothing.
+          grep -q '^open=9$' /srv/shop/shop.conf && echo "config ok"

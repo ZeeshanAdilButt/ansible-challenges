@@ -1,0 +1,30 @@
+---
+# The Corner Books playbook, as a busy colleague wrote it: five shell and command tasks.
+# Every task acts on every run, so the recap never reaches changed=0.
+#
+# Fix it in three passes. Run it twice after each pass and read the second recap.
+#   TODO 1: rewrite the first three tasks with modules that look before they act:
+#           the account with ansible.builtin.user, the folder with ansible.builtin.file,
+#           and /srv/shop/shop.conf holding exactly one line, open=9, with ansible.builtin.copy
+#           (or ansible.builtin.lineinfile, if you also remove the extra line the old runs left).
+#   TODO 2: keep the migration a command task, but let it run only when its marker file is missing.
+#           Read /usr/local/bin/shop-migrate (in prepare.yml) to find the marker it makes.
+#   TODO 3: keep the check a command task, and make it report ok: it only reads.
+- name: Set up the Corner Books shop
+  hosts: web
+  become: true
+  tasks:
+    - name: The shop user exists
+      ansible.builtin.shell: id bookseller || useradd --create-home bookseller
+
+    - name: The shop folder exists
+      ansible.builtin.command: mkdir -p /srv/shop
+
+    - name: The opening hours are set
+      ansible.builtin.shell: echo 'open=9' >> /srv/shop/shop.conf
+
+    - name: The database is migrated
+      ansible.builtin.command: /usr/local/bin/shop-migrate
+
+    - name: The shop config passes its check
+      ansible.builtin.command: /usr/local/bin/shop-check

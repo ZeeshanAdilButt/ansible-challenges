@@ -1,0 +1,17 @@
+---
+# The Quick Spoke shop. web2 should listen on 8030 (host_vars/web2.yml), but it gets 8020.
+# Five places set shop_port: the role default, group_vars/all.yml, group_vars/web.yml,
+# host_vars/web2.yml and this play.
+#
+#   TODO 1: find which place wins on web2. Read ansible-inventory --host web2, then add a task
+#           that prints the value as the play sees it: a "tasks:" key in this play, with one
+#           ansible.builtin.debug task that has var: shop_port. Run it with --check first.
+#   TODO 2: fix that place, so web1 gets 8020 and web2 gets 8030. Do not use -e, do not edit the role,
+#           and do not change the inventory files or the files in group_vars and host_vars.
+- name: Set up the Quick Spoke shop
+  hosts: web
+  become: true
+  vars:
+    shop_port: 8020
+  roles:
+    - bikeshop

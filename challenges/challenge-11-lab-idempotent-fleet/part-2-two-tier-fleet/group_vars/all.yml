@@ -1,0 +1,4 @@
+---
+# Given. Do not edit. The login settings of the practice fleet, so that your inventory.ini can stay a plain list of names.
+ansible_user: ansible
+ansible_ssh_private_key_file: /home/learner/.ssh/id_ed25519

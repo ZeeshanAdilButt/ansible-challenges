@@ -1,0 +1,26 @@
+---
+# A two-tier shop from one inventory. Write these files in this folder, in this order:
+#
+#   TODO 1: inventory.ini            web1 and web2 in a group web, db1 in a group db,
+#                                    and both groups in a parent group shop ([shop:children]).
+#                                    No values in this file: group_vars/all.yml already has the login settings.
+#   TODO 2: group_vars/web.yml       shop_port: 8080
+#           group_vars/db.yml        db_port: 5432
+#           host_vars/web2.yml       shop_port: 8081   (web2 has its own port)
+#   TODO 3: templates/app.conf.j2    three lines: host = ..., port = ..., db_host = ...
+#                                    from inventory_hostname, shop_port and groups['db'][0]
+#           templates/db.conf.j2     port = ... from db_port, then one "allow = NAME" line per web host,
+#                                    from a loop over groups['web']
+#           Neither template may type a server name.
+#   TODO 4: this file: two plays. The first, on the group web, makes /etc/shop and writes /etc/shop/app.conf.
+#           The second, on the group db, makes /etc/shop and writes /etc/shop/db.conf.
+#
+# Run it with:
+#   node toolkit/ansible.mjs ansible-playbook -i challenges/challenge-11-lab-idempotent-fleet/part-2-two-tier-fleet/inventory.ini challenges/challenge-11-lab-idempotent-fleet/part-2-two-tier-fleet/site.yml
+- name: Configure the web servers
+  hosts: web
+  become: true
+  tasks: []
+  # TODO 4: the folder task and the template task for app.conf.
+
+# TODO 4: the second play, for the database server.

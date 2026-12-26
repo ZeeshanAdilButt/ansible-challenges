@@ -1,0 +1,12 @@
+---
+- name: The shop folder exists
+  ansible.builtin.file:
+    path: /etc/shop
+    state: directory
+    mode: "0755"
+
+- name: The port file is in place
+  ansible.builtin.copy:
+    content: "port={{ shop_port }}\n"
+    dest: /etc/shop/port.conf
+    mode: "0644"
