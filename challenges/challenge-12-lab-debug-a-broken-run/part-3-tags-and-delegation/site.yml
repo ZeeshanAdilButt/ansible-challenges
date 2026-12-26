@@ -1,0 +1,50 @@
+---
+# The flower shop playbook: one config file and two pages on web1 and web2.
+# Every run does everything. Make it run only what you need, and record each deploy.
+#
+#   TODO 1: tag the task "Write the shop config" with config, and both page tasks with pages.
+#           Put the tags on the tasks, not on the play. Check with --list-tags and --list-tasks.
+#   TODO 2: add a task that appends "deployed web1,web2" to /var/log/shop-deploys.log on web1 only,
+#           once per run. Build the list from ansible_play_hosts_all with join(','),
+#           and use run_once: true and delegate_to: web1.
+#   TODO 3: add a task that writes the record "deployed web1,web2" on the control node with copy,
+#           once per run, to "{{ playbook_dir }}/last-deploy.txt" (the control container sees your
+#           repository at /work, so the file lands in this folder). Use delegate_to: localhost,
+#           run_once: true and become: false.
+#
+# Run it with:
+#   node toolkit/ansible.mjs ansible-playbook challenges/challenge-12-lab-debug-a-broken-run/part-3-tags-and-delegation/site.yml
+- name: Set up the flower shop
+  hosts: web
+  become: true
+  gather_facts: false
+  vars:
+    shop_hours: "9 to 17"
+    shop_special: tulips
+  tasks:
+    - name: Make the shop folders
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: "0755"
+      loop:
+        - /etc/shop
+        - /srv/shop
+
+    - name: Write the shop config
+      ansible.builtin.copy:
+        content: "hours={{ shop_hours }}\n"
+        dest: /etc/shop/shop.conf
+        mode: "0644"
+
+    - name: Write the opening hours page
+      ansible.builtin.copy:
+        content: "<p>Open {{ shop_hours }}</p>\n"
+        dest: /srv/shop/hours.html
+        mode: "0644"
+
+    - name: Write the special of the day page
+      ansible.builtin.copy:
+        content: "<p>Today: {{ shop_special }}</p>\n"
+        dest: /srv/shop/special.html
+        mode: "0644"

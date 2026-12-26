@@ -1,0 +1,59 @@
+---
+# Given. Do not edit. Release v1 is live on every host, and the self-test reads the live release
+# and two marker files. Three hosts, three endings of one deploy:
+#   web1 has the card reader: its self-test passes.
+#   web2 has no card reader: its self-test prints to stderr and exits 2.
+#   db1 has the card reader but its payments service is down: its self-test prints ERROR and still exits 0.
+#   (db1 plays the part of web3 in the desktop lab: the practice fleet has no web3.)
+- name: Release v1 and the self-test on every host
+  hosts: all
+  become: true
+  gather_facts: false
+  tasks:
+    - name: The release and config folders exist
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: "0755"
+      loop:
+        - /srv/shop/releases/v1
+        - /etc/shop
+
+    - name: Release v1 has its page
+      ansible.builtin.copy:
+        dest: /srv/shop/releases/v1/index.html
+        content: "<h1>Wheel Works: bookings v1</h1>\n"
+        mode: "0644"
+
+    - name: Release v1 is live
+      ansible.builtin.file:
+        src: /srv/shop/releases/v1
+        dest: /srv/shop/current
+        state: link
+
+    - name: The self-test is in place
+      ansible.builtin.copy:
+        dest: /usr/local/bin/shop-selftest
+        mode: "0755"
+        content: |
+          #!/bin/sh
+          # Tests the live release of the Wheel Works booking page.
+          live=$(readlink /srv/shop/current)
+          if [ ! -f "$live/index.html" ]; then echo "ERROR: no index.html in $live" >&2; exit 1; fi
+          if [ ! -e /etc/shop/card-reader ]; then echo "ERROR: card reader not found" >&2; exit 2; fi
+          if [ -e /etc/shop/payments-down ]; then echo "ERROR: payments service down"; exit 0; fi
+          echo "selftest OK: $live"
+
+    - name: web1 and db1 have the card reader
+      ansible.builtin.file:
+        path: /etc/shop/card-reader
+        state: touch
+        mode: "0644"
+      when: inventory_hostname in ['web1', 'db1']
+
+    - name: The payments service is down on db1
+      ansible.builtin.file:
+        path: /etc/shop/payments-down
+        state: touch
+        mode: "0644"
+      when: inventory_hostname == 'db1'

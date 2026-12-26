@@ -1,0 +1,11 @@
+---
+# TODO 4: prove that become runs as root on both servers.
+#   One play on the group web that turns become on, with one task that writes /root/become-ok
+#   holding the line ok. Only root may write in /root, so a ping cannot fake this proof.
+#   A second run must report changed=0.
+#
+# Run it with:
+#   node toolkit/ansible.mjs ansible-playbook -i challenges/challenge-12-lab-debug-a-broken-run/part-1-connection-and-become/inventory.ini challenges/challenge-12-lab-debug-a-broken-run/part-1-connection-and-become/become.yml
+- name: Prove that become runs as root
+  hosts: web
+  tasks: []

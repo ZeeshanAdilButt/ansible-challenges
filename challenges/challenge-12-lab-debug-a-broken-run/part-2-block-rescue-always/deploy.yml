@@ -1,0 +1,35 @@
+---
+# The deploy of release v2, as it is given: three tasks, no safety net.
+# When the self-test fails on a host, that host stays on v2, a release that does not work.
+#
+# Fix it in three passes. Run it after each pass and read where each host points.
+#   TODO 1: put the three tasks in one block. Add a rescue that points /srv/shop/current back at
+#           /srv/shop/releases/v1 (a file task with state: link) and appends the line
+#           "HOST rolled back" to /var/log/shop-rollback.log, where HOST is inventory_hostname.
+#           Add an always task that appends "deploy run on HOST" to /var/log/shop-deploy.log.
+#   TODO 2: db1 prints ERROR and exits 0. Give the self-test a failed_when that fails on an exit code
+#           other than 0 OR on ERROR in its output, and changed_when: false (it only reads).
+#   TODO 3: write the name of the task that failed into the rollback line: "HOST rolled back: TASK",
+#           with ansible_failed_task.name. The line now holds a colon and a space: quote the whole shell command.
+#
+# Run it with:
+#   node toolkit/ansible.mjs ansible-playbook challenges/challenge-12-lab-debug-a-broken-run/part-2-block-rescue-always/deploy.yml
+- name: Deploy release v2 of the booking page
+  hosts: all
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Copy release v2
+      ansible.builtin.copy:
+        src: releases/v2/
+        dest: /srv/shop/releases/v2/
+
+    - name: Switch current to v2
+      ansible.builtin.file:
+        src: /srv/shop/releases/v2
+        dest: /srv/shop/current
+        state: link
+
+    - name: Run the self-test
+      ansible.builtin.command: /usr/local/bin/shop-selftest
+      register: selftest

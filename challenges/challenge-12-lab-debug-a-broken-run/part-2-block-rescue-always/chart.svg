@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 268" width="640" height="268" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif" fill="currentColor">
+  <title id="t">Log lines one deploy added on each host</title>
+  <desc id="d">web1, deploy log: 1 lines. web1, rollback log: 0 lines. web2, deploy log: 1 lines. web2, rollback log: 1 lines. db1, deploy log: 1 lines. db1, rollback log: 1 lines</desc>
+  <text x="0" y="24" font-size="17" font-weight="600">Log lines one deploy added on each host</text>
+  <text x="156" y="65" text-anchor="end" font-size="14">web1, deploy log</text>
+  <rect x="172" y="51" width="362" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="172" y="51" width="362.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="66" font-size="14">1 lines</text>
+  <text x="156" y="99" text-anchor="end" font-size="14">web1, rollback log</text>
+  <rect x="172" y="85" width="362" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="172" y="85" width="0.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="100" font-size="14">0 lines</text>
+  <text x="156" y="133" text-anchor="end" font-size="14">web2, deploy log</text>
+  <rect x="172" y="119" width="362" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="172" y="119" width="362.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="134" font-size="14">1 lines</text>
+  <text x="156" y="167" text-anchor="end" font-size="14">web2, rollback log</text>
+  <rect x="172" y="153" width="362" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="172" y="153" width="362.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="168" font-size="14">1 lines</text>
+  <text x="156" y="201" text-anchor="end" font-size="14">db1, deploy log</text>
+  <rect x="172" y="187" width="362" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="172" y="187" width="362.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="202" font-size="14">1 lines</text>
+  <text x="156" y="235" text-anchor="end" font-size="14">db1, rollback log</text>
+  <rect x="172" y="221" width="362" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="172" y="221" width="362.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="236" font-size="14">1 lines</text>
+</svg>

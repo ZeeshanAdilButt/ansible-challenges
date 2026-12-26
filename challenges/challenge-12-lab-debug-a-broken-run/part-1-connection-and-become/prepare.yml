@@ -1,0 +1,41 @@
+---
+# Given. Do not edit. It breaks web2 the way the desktop lab starts:
+#   1. sudo on web2 asks the user ansible for a password. The password is "lab", a made-up practice value.
+#   2. SSH on web2 listens on port 2222 instead of 22.
+# It runs with the fleet inventory (port 22), so it can still log in while it works.
+# Three settings of this play keep the faults honest:
+#   - ansible_become_password: once the sudo rule wants a password, the later tasks give it.
+#   - no SSH connection sharing: otherwise a held connection to port 22 would keep answering
+#     for 60 seconds after the restart, and your first ping would not show the fault.
+#   - pipelining: each task uses one connection. Without it, Ansible opens a new connection to
+#     delete its temporary files after the restart, and port 22 already refuses it.
+- name: Plant the faults on web2
+  hosts: web2
+  become: true
+  gather_facts: false
+  vars:
+    ansible_become_password: lab
+    ansible_ssh_args: -o ControlMaster=no -o ControlPath=none
+    ansible_pipelining: true
+  tasks:
+    - name: The user ansible has the practice password lab
+      ansible.builtin.shell: echo 'ansible:lab' | chpasswd
+      changed_when: true
+
+    - name: sudo asks the user ansible for a password
+      ansible.builtin.copy:
+        dest: /etc/sudoers.d/ansible
+        content: "ansible ALL=(ALL:ALL) ALL\n"
+        mode: "0440"
+        validate: /usr/sbin/visudo -cf %s
+
+    - name: SSH listens on port 2222
+      ansible.builtin.copy:
+        dest: /etc/ssh/sshd_config.d/20-anp-port.conf
+        content: "Port 2222\n"
+        mode: "0644"
+
+    # This task comes last: after the restart a new login on port 22 is refused.
+    - name: sshd reads the new port
+      ansible.builtin.command: service ssh restart
+      changed_when: true

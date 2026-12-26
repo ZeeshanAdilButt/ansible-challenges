@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif" fill="currentColor">
+  <title id="t">Servers that answer, become root, and tasks changed per run</title>
+  <desc id="d">servers that answer a ping: 2 count. servers where become gives root: 2 count. changed, first run (both): 2 count. changed, second run (both): 0 count</desc>
+  <text x="0" y="24" font-size="17" font-weight="600">Servers that answer, become root, and tasks changed per run</text>
+  <text x="240" y="65" text-anchor="end" font-size="14">servers that answer a ping</text>
+  <rect x="256" y="51" width="278" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="256" y="51" width="278.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="66" font-size="14">2 count</text>
+  <text x="240" y="99" text-anchor="end" font-size="14">servers where become gives root</text>
+  <rect x="256" y="85" width="278" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="256" y="85" width="278.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="100" font-size="14">2 count</text>
+  <text x="240" y="133" text-anchor="end" font-size="14">changed, first run (both)</text>
+  <rect x="256" y="119" width="278" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="256" y="119" width="278.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="134" font-size="14">2 count</text>
+  <text x="240" y="167" text-anchor="end" font-size="14">changed, second run (both)</text>
+  <rect x="256" y="153" width="278" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="256" y="153" width="0.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="168" font-size="14">0 count</text>
+</svg>
