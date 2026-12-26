@@ -1,0 +1,14 @@
+---
+# Given. One line per host in /etc/shop/report.txt: the host name and the system it runs.
+# It gathers every fact, and it reads only two of them.
+#
+#   TODO 4: gather only the min subset: add gather_subset: with one item, - min, at play level.
+- name: Write the host report
+  hosts: all
+  become: true
+  tasks:
+    - name: Write which system each host runs
+      ansible.builtin.copy:
+        dest: /etc/shop/report.txt
+        content: "{{ inventory_hostname }} runs {{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }}\n"
+        mode: "0644"

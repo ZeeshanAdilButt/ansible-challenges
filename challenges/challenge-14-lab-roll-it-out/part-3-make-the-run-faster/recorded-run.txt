@@ -1,0 +1,17 @@
+# A recorded run of one play on three stand-in hosts named web1, web2 and db1 (ansible-core 2.21.6, local connection, empty lines removed).
+# The first task sleeps 3 seconds on web1 and 0 on the others. The second task does nothing.
+PLAY [Warm the page cache] *****************************************************
+TASK [Build the page cache] ****************************************************
+ok: [web2]
+ok: [db1]
+TASK [Report ready] ************************************************************
+ok: [db1]
+ok: [web2]
+TASK [Build the page cache] ****************************************************
+ok: [web1]
+TASK [Report ready] ************************************************************
+ok: [web1]
+PLAY RECAP *********************************************************************
+db1                        : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+web1                       : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+web2                       : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0

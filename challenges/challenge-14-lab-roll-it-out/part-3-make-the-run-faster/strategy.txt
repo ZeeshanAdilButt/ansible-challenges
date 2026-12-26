@@ -1,0 +1,6 @@
+# Read recorded-run.txt. Which setting of the play gives this order?
+#   linear   every host waits for the others after each task (the default)
+#   free     each host runs its tasks without waiting for the others
+#
+# TODO 5: replace TODO with linear or free.
+answer: TODO

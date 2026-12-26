@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 302" width="640" height="302" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif" fill="currentColor">
+  <title id="t">Tasks that changed per run, by environment</title>
+  <desc id="d">dev, no -i: 1 tasks. dev, again: 0 tasks. prod, refused: 0 tasks. staging, first: 1 tasks. staging, second: 0 tasks. prod, first: 1 tasks. prod, second: 0 tasks</desc>
+  <text x="0" y="24" font-size="17" font-weight="600">Tasks that changed per run, by environment</text>
+  <text x="132" y="65" text-anchor="end" font-size="14">dev, no -i</text>
+  <rect x="148" y="51" width="386" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="148" y="51" width="386.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="66" font-size="14">1 tasks</text>
+  <text x="132" y="99" text-anchor="end" font-size="14">dev, again</text>
+  <rect x="148" y="85" width="386" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="148" y="85" width="0.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="100" font-size="14">0 tasks</text>
+  <text x="132" y="133" text-anchor="end" font-size="14">prod, refused</text>
+  <rect x="148" y="119" width="386" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="148" y="119" width="0.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="134" font-size="14">0 tasks</text>
+  <text x="132" y="167" text-anchor="end" font-size="14">staging, first</text>
+  <rect x="148" y="153" width="386" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="148" y="153" width="386.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="168" font-size="14">1 tasks</text>
+  <text x="132" y="201" text-anchor="end" font-size="14">staging, second</text>
+  <rect x="148" y="187" width="386" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="148" y="187" width="0.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="202" font-size="14">0 tasks</text>
+  <text x="132" y="235" text-anchor="end" font-size="14">prod, first</text>
+  <rect x="148" y="221" width="386" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="148" y="221" width="386.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="236" font-size="14">1 tasks</text>
+  <text x="132" y="269" text-anchor="end" font-size="14">prod, second</text>
+  <rect x="148" y="255" width="386" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="148" y="255" width="0.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="270" font-size="14">0 tasks</text>
+</svg>

@@ -1,0 +1,94 @@
+---
+# Given. Do not edit. Run it with -i inventory/rollout.ini (the rollout fleet: web1 to web6 and db1).
+# It gives every web host the Lantern Cinema ticket shop on version 1, and db1 the load balancer pool.
+# The rollout fleet has no load balancer, so db1 holds /etc/lb/pool and plays the part of lb1.
+#   /etc/shop/app.conf         the config, version=1
+#   /var/lib/shop/running      the version the shop runs now (shop-restart copies the config version here)
+#   /srv/shop/seats.db         the seat map, with a backup seats.db.bak next to it
+#   /usr/local/bin/shop-restart  restarts the shop and appends one line to /var/log/shop/restart.log
+#   /usr/local/bin/shop-health   fails when the shop runs another version than its config, or the seat map is empty
+# web2's disk filled up last night and left an empty seat map, so its health check fails after its restart.
+- name: Give the web hosts the ticket shop on version 1
+  hosts: web
+  become: true
+  gather_facts: false
+  tasks:
+    - name: The shop folders exist
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: "0755"
+      loop:
+        - /etc/shop
+        - /var/lib/shop
+        - /var/log/shop
+        - /srv/shop
+
+    - name: The config says version 1
+      ansible.builtin.copy:
+        dest: /etc/shop/app.conf
+        content: "version=1\n"
+        mode: "0644"
+
+    - name: The shop runs version 1
+      ansible.builtin.copy:
+        dest: /var/lib/shop/running
+        content: "1\n"
+        mode: "0644"
+
+    - name: The seat map and its backup are in place
+      ansible.builtin.copy:
+        dest: "{{ item }}"
+        content: "screen 1: rows A to L\nscreen 2: rows A to H\n"
+        mode: "0644"
+      loop:
+        - /srv/shop/seats.db
+        - /srv/shop/seats.db.bak
+
+    - name: The restart script is in place
+      ansible.builtin.copy:
+        dest: /usr/local/bin/shop-restart
+        mode: "0755"
+        content: |
+          #!/bin/sh
+          # Restarts the Lantern Cinema ticket shop: it starts running the version in its config.
+          v=$(sed -n 's/^version=//p' /etc/shop/app.conf)
+          echo "$v" > /var/lib/shop/running
+          echo "restarted on version $v" >> /var/log/shop/restart.log
+
+    - name: The health check is in place
+      ansible.builtin.copy:
+        dest: /usr/local/bin/shop-health
+        mode: "0755"
+        content: |
+          #!/bin/sh
+          # Health check of the ticket shop: the version it runs, and the seat map it sells from.
+          want=$(sed -n 's/^version=//p' /etc/shop/app.conf)
+          have=$(cat /var/lib/shop/running 2>/dev/null)
+          if [ "$have" != "$want" ]; then echo "FAIL: running version ${have:-none}, config says $want"; exit 1; fi
+          if [ ! -s /srv/shop/seats.db ]; then echo "FAIL: seat map /srv/shop/seats.db is empty"; exit 1; fi
+          echo "OK: version $have"
+
+    - name: The seat map on web2 is empty (the disk filled up last night)
+      ansible.builtin.copy:
+        dest: /srv/shop/seats.db
+        content: ""
+        mode: "0644"
+      when: inventory_hostname == 'web2'
+
+- name: Give db1 the load balancer pool
+  hosts: db
+  become: true
+  gather_facts: false
+  tasks:
+    - name: The pool folder exists
+      ansible.builtin.file:
+        path: /etc/lb
+        state: directory
+        mode: "0755"
+
+    - name: The pool lists every web host
+      ansible.builtin.copy:
+        dest: /etc/lb/pool
+        content: "{% for h in groups['web'] %}{{ h }}\n{% endfor %}"
+        mode: "0644"

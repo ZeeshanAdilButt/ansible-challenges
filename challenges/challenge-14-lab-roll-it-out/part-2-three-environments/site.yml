@@ -1,0 +1,31 @@
+---
+# The old flat playbook of the pool booking shop: the prod values are typed in, so every host gets them.
+# Split it into one repository with three environments. Write these files in this folder:
+#
+#   TODO 1: inventories/dev/hosts.ini (web1), inventories/staging/hosts.ini (web2) and
+#           inventories/prod/hosts.ini (db1 stands in for a production host). Each host in a group web,
+#           and each file with the fleet's login lines under [all:vars]:
+#             ansible_user=ansible
+#             ansible_ssh_private_key_file=/home/learner/.ssh/id_ed25519
+#           Next to each hosts.ini a group_vars/all.yml with shop_env and shop_port:
+#           dev 8080, staging 8081, prod 80.
+#   TODO 2: a role roles/shop_web: defaults/main.yml (shop_port: 8080), templates/env.conf.j2 with the line
+#           "# Managed by Ansible, role shop_web" and the lines env= and port= from shop_env and shop_port,
+#           and tasks/main.yml that writes /etc/shop/env.conf from it.
+#   TODO 3: playbooks/site.yml: one play on the group web, become: true, gather_facts: false, the role shop_web.
+#   TODO 4: ansible.cfg: dev is the inventory of a run with no -i, roles_path points at roles,
+#           and host_key_checking = False and interpreter_python = auto_silent as in the fleet's own file.
+#   TODO 5: a first task, under pre_tasks:, that refuses prod unless the run passes -e confirm_prod=yes.
+#   TODO 6: delete this file and inventory.ini.
+- name: Set up the pool booking web hosts
+  hosts: web
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Write the environment file
+      ansible.builtin.copy:
+        dest: /etc/shop/env.conf
+        content: |
+          # written by the old flat site.yml
+          env=prod
+          port=80

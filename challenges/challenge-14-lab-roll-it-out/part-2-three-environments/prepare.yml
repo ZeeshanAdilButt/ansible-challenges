@@ -1,0 +1,22 @@
+---
+# Given. Do not edit. It writes the file the old flat site.yml left on every host:
+# the prod values, on dev and staging too. Run it with the fleet's own inventory (no -i).
+- name: Put the old flat file on web1, web2 and db1
+  hosts: all
+  become: true
+  gather_facts: false
+  tasks:
+    - name: The shop folder exists
+      ansible.builtin.file:
+        path: /etc/shop
+        state: directory
+        mode: "0755"
+
+    - name: The old file holds the prod values
+      ansible.builtin.copy:
+        dest: /etc/shop/env.conf
+        content: |
+          # written by the old flat site.yml
+          env=prod
+          port=80
+        mode: "0644"

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 234" width="640" height="234" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif" fill="currentColor">
+  <title id="t">Web hosts on version 2 and in the pool, after each run</title>
+  <desc id="d">stopped at web2: on version 2: 2 hosts. stopped at web2: in the pool: 5 hosts. after the repair: on version 2: 6 hosts. after the repair: in the pool: 6 hosts. quiet run: changed tasks: 0 hosts</desc>
+  <text x="0" y="24" font-size="17" font-weight="600">Web hosts on version 2 and in the pool, after each run</text>
+  <text x="240" y="65" text-anchor="end" font-size="14">stopped at web2: on version 2</text>
+  <rect x="256" y="51" width="278" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="256" y="51" width="92.7" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="66" font-size="14">2 hosts</text>
+  <text x="240" y="99" text-anchor="end" font-size="14">stopped at web2: in the pool</text>
+  <rect x="256" y="85" width="278" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="256" y="85" width="231.7" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="100" font-size="14">5 hosts</text>
+  <text x="240" y="133" text-anchor="end" font-size="14">after the repair: on version 2</text>
+  <rect x="256" y="119" width="278" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="256" y="119" width="278.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="134" font-size="14">6 hosts</text>
+  <text x="240" y="167" text-anchor="end" font-size="14">after the repair: in the pool</text>
+  <rect x="256" y="153" width="278" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="256" y="153" width="278.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="168" font-size="14">6 hosts</text>
+  <text x="240" y="201" text-anchor="end" font-size="14">quiet run: changed tasks</text>
+  <rect x="256" y="187" width="278" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="256" y="187" width="0.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="202" font-size="14">0 hosts</text>
+</svg>

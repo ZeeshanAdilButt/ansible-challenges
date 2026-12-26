@@ -1,0 +1,32 @@
+---
+# Roll out version 2 of the Lantern Cinema ticket shop to the six web hosts.
+# This first version writes the config on every host at once and restarts the shop every time.
+# The rollout fleet has no load balancer: db1 holds the pool /etc/lb/pool and plays the part of lb1.
+#
+# Run it with:
+#   node toolkit/ansible.mjs ansible-playbook -i inventory/rollout.ini challenges/challenge-14-lab-roll-it-out/part-1-rolling-update/rollout.yml
+#
+#   TODO 1: one host at a time: serial: 1 at play level.
+#   TODO 2: before the config task, take the host out of the pool: ansible.builtin.lineinfile on /etc/lb/pool,
+#           line "{{ inventory_hostname }}", state: absent, delegate_to: db1.
+#   TODO 3: turn the restart into a handler (a handlers: section at the same indent as tasks:)
+#           that the config task notifies, and add ansible.builtin.meta: flush_handlers after the config task,
+#           so the restart runs before the health check.
+#   TODO 4: after the flush, run /usr/local/bin/shop-health (it only reads: changed_when: false),
+#           then put the host back in the pool: the same lineinfile without state: absent, delegate_to: db1.
+#   TODO 5: stop at the first host that fails: max_fail_percentage: 0 at play level.
+#   TODO 6: after the repair of web2, make a run with nothing to do report changed=0: a first task that copies
+#           the same config with check_mode: true and register: config_check, and when: config_check is changed
+#           on the drain only. The task that puts the host back has no when.
+- name: Roll out version 2 of the ticket shop
+  hosts: web
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Write config version 2
+      ansible.builtin.copy:
+        dest: /etc/shop/app.conf
+        content: "version=2\n"
+
+    - name: Restart the shop
+      ansible.builtin.command: /usr/local/bin/shop-restart

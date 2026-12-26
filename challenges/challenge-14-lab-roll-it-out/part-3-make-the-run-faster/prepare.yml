@@ -1,0 +1,12 @@
+---
+# Given. Do not edit. It makes the folder for the host report on web1, web2 and db1.
+- name: Make the report folder
+  hosts: all
+  become: true
+  gather_facts: false
+  tasks:
+    - name: The shop folder exists
+      ansible.builtin.file:
+        path: /etc/shop
+        state: directory
+        mode: "0755"
