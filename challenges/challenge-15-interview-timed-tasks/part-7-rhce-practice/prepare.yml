@@ -1,0 +1,63 @@
+---
+# Given. Do not edit. It prepares the three servers as the exam does before it starts:
+# cron (for the crontab of task 6) and iproute2 (so that fact gathering finds the IP address of task 4),
+# the app settings of the pharmacy, and the stock check script.
+- name: Prepare the Northgate Pharmacy servers
+  hosts: all
+  become: true
+  gather_facts: false
+  tasks:
+    - name: cron and iproute2 are installed
+      ansible.builtin.apt:
+        name:
+          - cron
+          - iproute2
+        state: present
+        install_recommends: false
+
+    - name: The pharmacy folder exists
+      ansible.builtin.file:
+        path: /etc/pharmacy
+        state: directory
+        mode: "0755"
+
+    - name: The app settings are in place
+      ansible.builtin.copy:
+        dest: /etc/pharmacy/settings.conf
+        mode: "0644"
+        content: |
+          # Northgate Pharmacy app settings
+          log_level=debug
+          max_queue=40
+
+    - name: The stock check script is in place
+      ansible.builtin.copy:
+        dest: /usr/local/bin/stock-check
+        mode: "0755"
+        content: |
+          #!/bin/sh
+          # Northgate Pharmacy: count the shelves that need stock.
+          echo "stock checked $(date +%H:%M)" >> /tmp/stock-check.log
+
+# Docker Desktop shows every file of a Windows folder as executable inside a container. Ansible runs an
+# executable password file as a program and stops with "Exec format error". So the vault password is
+# copied into the control container, readable by you only, and every command uses the copy.
+- name: Put the vault password where Ansible can read it
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    ansible_become: false
+    ansible_python_interpreter: "{{ ansible_playbook_python }}"
+  tasks:
+    - name: The folder for the password file exists
+      ansible.builtin.file:
+        path: /home/learner/.vault
+        state: directory
+        mode: "0700"
+
+    - name: The password file is a copy that is not executable
+      ansible.builtin.copy:
+        src: vault-pass
+        dest: /home/learner/.vault/exam-pass
+        mode: "0600"

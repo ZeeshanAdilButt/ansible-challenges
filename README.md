@@ -35,7 +35,7 @@ Four containers on a private Docker network. Ansible runs in one of them and cha
 
 The servers have **no systemd**. `service` works through init scripts. Real servers usually have systemd, and the Ansible module call is the same.
 
-Four more web hosts (`web3` to `web6`) start with `node toolkit/fleet.mjs up --rollout`. Challenge 8 uses them.
+Four more web hosts (`web3` to `web6`) start with `node toolkit/fleet.mjs up --rollout`. Challenges 8, 14 and 15 use them.
 
 ## Read the safety rules first
 

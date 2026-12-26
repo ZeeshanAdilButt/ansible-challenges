@@ -1,0 +1,12 @@
+---
+- name: The booking folder exists
+  ansible.builtin.file:
+    path: /etc/booking
+    state: directory
+    mode: "0755"
+
+- name: The booking limit is set
+  ansible.builtin.copy:
+    content: "max_clients={{ max_clients }}\n"
+    dest: /etc/booking/limits.conf
+    mode: "0644"

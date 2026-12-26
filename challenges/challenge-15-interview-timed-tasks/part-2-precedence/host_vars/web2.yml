@@ -1,0 +1,3 @@
+---
+# web2 has twice the memory, so it takes twice the bookings. Do not edit.
+max_clients: 80

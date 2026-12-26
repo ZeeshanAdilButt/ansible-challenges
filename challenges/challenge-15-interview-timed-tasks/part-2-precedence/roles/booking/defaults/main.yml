@@ -1,0 +1,3 @@
+---
+# The value every booking server starts with. Other pools use this role: do not edit.
+max_clients: 40

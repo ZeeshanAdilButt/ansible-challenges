@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 234" width="640" height="234" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif" fill="currentColor">
+  <title id="t">Tasks that reported changed per run, dev on web1 and prod on web2</title>
+  <desc id="d">dev, first run: 2 tasks. prod, no confirm: 0 tasks. prod, with confirm: 2 tasks. dev, again: 0 tasks. prod, again: 0 tasks</desc>
+  <text x="0" y="24" font-size="17" font-weight="600">Tasks that reported changed per run, dev on web1 and prod on web2</text>
+  <text x="156" y="65" text-anchor="end" font-size="14">dev, first run</text>
+  <rect x="172" y="51" width="362" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="172" y="51" width="362.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="66" font-size="14">2 tasks</text>
+  <text x="156" y="99" text-anchor="end" font-size="14">prod, no confirm</text>
+  <rect x="172" y="85" width="362" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="172" y="85" width="0.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="100" font-size="14">0 tasks</text>
+  <text x="156" y="133" text-anchor="end" font-size="14">prod, with confirm</text>
+  <rect x="172" y="119" width="362" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="172" y="119" width="362.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="134" font-size="14">2 tasks</text>
+  <text x="156" y="167" text-anchor="end" font-size="14">dev, again</text>
+  <rect x="172" y="153" width="362" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="172" y="153" width="0.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="168" font-size="14">0 tasks</text>
+  <text x="156" y="201" text-anchor="end" font-size="14">prod, again</text>
+  <rect x="172" y="187" width="362" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="172" y="187" width="0.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="202" font-size="14">0 tasks</text>
+</svg>

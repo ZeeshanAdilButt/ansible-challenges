@@ -1,0 +1,42 @@
+- name: Prepare all laundry servers
+  hosts: laundry
+  become: true
+  tasks:
+    - name: The settings folder exists
+      ansible.builtin.file:
+        path: /etc/laundry
+        state: directory
+       mode: "0755"
+
+    - name: The opening hours are written
+      ansible.builtin.copy:
+        content: "hours={{ opening_hours }}\n"
+        dest: /etc/laundry/hours.conf
+        mode: "0644"
+
+    - name: The shop name is set
+      ansible.builtin.lineinfle:
+        path: /etc/laundry/shop.conf
+        line: shop=Green Leaf Laundry
+        create: true
+        mode: "0644"
+
+- name: Set up the dryers
+  hosts: dryer
+  become: true
+  tasks:
+    - name: The dryer settings are written
+      ansible.builtin.copy:
+        content: "max_minutes={{ dryer_minutes }}\n"
+        dest: /etc/laundry/dryers.conf
+        mode: "0644"
+      notify: Reload laundry app
+
+  handlers:
+    - name: Reload the laundry app
+      ansible.builtin.command: /usr/local/bin/laundry-reload
+
+# TODO: this project has five faults, one behind the other. Interviewers give this round 25 minutes.
+#       Find each one from what Ansible prints, fix it where it lives, and run again after each fix.
+#       Keep both plays, every task and the folder mode "0755". Do not change inventory.ini.
+#       (These lines are at the end on purpose, so that the line numbers in the errors match the course.)

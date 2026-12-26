@@ -1,0 +1,16 @@
+---
+# Given. Do not edit. It puts the reload script that the handler calls on both laundry servers,
+# as the desktop lab does when it starts. The script appends one line per reload.
+- name: Give the laundry servers the reload script
+  hosts: web
+  become: true
+  gather_facts: false
+  tasks:
+    - name: The reload script is in place
+      ansible.builtin.copy:
+        dest: /usr/local/bin/laundry-reload
+        mode: "0755"
+        content: |
+          #!/bin/sh
+          # Green Leaf Laundry: tell the laundry app to read its settings again.
+          echo "reloaded $(date +%H:%M:%S)" >> /var/log/laundry-reload.log

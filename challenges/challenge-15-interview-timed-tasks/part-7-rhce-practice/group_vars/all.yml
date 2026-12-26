@@ -1,0 +1,8 @@
+---
+# Given. Do not edit. The login settings of the practice fleet, for the inventory you write.
+# The toolkit always loads the repository's own ansible.cfg, never the one you write in this folder
+# (the test reads yours). So the two settings of task 1 that a run needs are also given here:
+# the user the fleet logs in as, and privilege escalation on.
+ansible_user: ansible
+ansible_ssh_private_key_file: /home/learner/.ssh/id_ed25519
+ansible_become: true

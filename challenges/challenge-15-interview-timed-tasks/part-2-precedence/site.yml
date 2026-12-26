@@ -1,0 +1,21 @@
+---
+# The Harbour Pool booking servers. web1 should get 40 (the role default), web2 should get 80 (host_vars/web2.yml).
+# Today web1 has 10 and web2 has 60.
+#
+#   TODO 1: name the place that wins on each server before you change anything
+#           (read the servers, then ansible-inventory --host for each one).
+#   TODO 2: remove each wrong value where it lives. Here, and in inventory.ini.
+#           You may add a debug task with var: max_clients to the first play to see the play's view.
+- name: Set up the Harbour Pool booking servers
+  hosts: pool
+  become: true
+  roles:
+    - booking
+
+- name: Old tuning for the large server
+  hosts: web2
+  become: true
+  vars:
+    max_clients: 60
+  roles:
+    - booking

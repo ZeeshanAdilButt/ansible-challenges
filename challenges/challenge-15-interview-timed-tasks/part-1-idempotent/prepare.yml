@@ -1,0 +1,39 @@
+---
+# Given. Do not edit. It gives web1 and web2 what the desktop lab's servers start with:
+# the till config with the old opening hour (6), and a tarball of dish cards.
+- name: Give the web hosts the till config and the dish cards
+  hosts: web
+  become: true
+  gather_facts: false
+  tasks:
+    - name: The canteen folders exist
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: "0755"
+      loop:
+        - /etc/canteen
+        - /opt/canteen/src/cards
+
+    - name: The till config has the old opening hour
+      ansible.builtin.copy:
+        dest: /etc/canteen/till.conf
+        mode: "0644"
+        content: |
+          till_name=canteen-till
+          open_hour=6
+          close_hour=15
+
+    - name: The dish cards are written
+      ansible.builtin.copy:
+        dest: "/opt/canteen/src/cards/{{ item.day }}.txt"
+        content: "{{ item.dish }}\n"
+        mode: "0644"
+      loop:
+        - { day: monday, dish: rice and lentils }
+        - { day: tuesday, dish: vegetable pasta }
+
+    - name: The dish cards are packed in cards.tar
+      ansible.builtin.command:
+        cmd: tar -cf /opt/canteen/cards.tar -C /opt/canteen/src cards
+        creates: /opt/canteen/cards.tar

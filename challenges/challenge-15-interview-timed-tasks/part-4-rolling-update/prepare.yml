@@ -1,0 +1,55 @@
+---
+# Given. Do not edit. Every ticket server runs release 1 and has a restart script.
+# There is no systemd, so the restart writes a log line instead. web2's disk monitor has left its marker.
+- name: Give the ticket servers release 1 and the restart script
+  hosts: web
+  become: true
+  gather_facts: false
+  tasks:
+    - name: The ticket folders exist
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: "0755"
+      loop:
+        - /etc/tickets
+        - /var/lib/tickets
+
+    - name: The config names release 1
+      ansible.builtin.copy:
+        content: "release=1\n"
+        dest: /etc/tickets/app.conf
+        mode: "0644"
+
+    - name: The restart script is in place
+      ansible.builtin.copy:
+        dest: /usr/local/bin/tickets-restart
+        mode: "0755"
+        content: |
+          #!/bin/sh
+          # Restarts the ticket service. Here it records the restart and the release it started.
+          echo "restarted $(cat /etc/tickets/app.conf)" >> /var/log/tickets-restart.log
+
+- name: Fill the disk on web2
+  hosts: web2
+  become: true
+  gather_facts: false
+  tasks:
+    - name: The old exports folder exists
+      ansible.builtin.file:
+        path: /var/lib/tickets/old-exports
+        state: directory
+        mode: "0755"
+
+    - name: The old exports are there
+      ansible.builtin.copy:
+        content: "export {{ item }}\n"
+        dest: "/var/lib/tickets/old-exports/sales-{{ item }}.csv"
+        mode: "0644"
+      loop: [1, 2, 3]
+
+    - name: The disk monitor has left its marker
+      ansible.builtin.copy:
+        content: ""
+        dest: /var/lib/tickets/disk-full
+        mode: "0644"

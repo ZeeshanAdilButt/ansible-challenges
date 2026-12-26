@@ -1,0 +1,14 @@
+---
+# The Northgate Pharmacy practice exam: eight tasks, two hours. README.md has the tasks in full.
+# Write these files in this folder (the test names the first one still missing):
+#
+#   TODO task 1: inventory (dev: web1, prod: web2, databases: db1, webservers: dev and prod)
+#                and ansible.cfg (that inventory, remote user ansible, roles in roles/, become on)
+#   TODO task 2: locker.yml (pw_staff, encrypted with vault-pass) and users.yml
+#   TODO task 3: sudo.yml
+#   TODO task 4: templates/motd.j2 and motd.yml
+#   TODO task 5: prod.yml
+#   TODO task 6: cron.yml
+#   TODO task 7: roles/requirements.yml (install the role with ansible-galaxy) and hours.yml
+#   TODO task 8: this file: import users.yml, sudo.yml, motd.yml, prod.yml, cron.yml and hours.yml,
+#                in that order, with one import_playbook line each.

@@ -1,0 +1,32 @@
+---
+# The Maple Lane canteen menu, as it is today. Interviewers give this 20 minutes.
+# A second run of this playbook still reports changes on every web host, and one error is hidden.
+#
+#   TODO: make a second run report changed=0 and ignored=0 on web1 and web2, and keep all five jobs:
+#     1. the system account canteen, written with a module (not useradd);
+#     2. the folder /srv/canteen, owned by canteen, mode 755;
+#     3. /srv/canteen/menu.txt holding exactly the three menu lines;
+#     4. open_hour=7 once in /etc/canteen/till.conf, keeping its other lines;
+#     5. the dish cards from /opt/canteen/cards.tar unpacked into /srv/canteen/cards.
+#   No task may hide a result: remove what hides one, and do not add a new one.
+#   Prove it: run it twice, then break a file by hand on web1 and see that the recap tells the truth.
+- name: Publish the Maple Lane canteen menu
+  hosts: web
+  become: true
+  tasks:
+    - name: The canteen account exists
+      ansible.builtin.command: useradd --system --no-create-home canteen
+      ignore_errors: true
+
+    - name: The menu folder exists
+      ansible.builtin.command: install -d -o canteen -g canteen -m 0755 /srv/canteen
+
+    - name: The menu is written
+      ansible.builtin.shell: |
+        printf 'Monday: rice and lentils\nTuesday: vegetable pasta\nWednesday: chicken soup\n' > /srv/canteen/menu.txt
+
+    - name: The till opens at 7
+      ansible.builtin.shell: sed -i 's/^open_hour=.*/open_hour=7/' /etc/canteen/till.conf
+
+    - name: The dish cards are unpacked
+      ansible.builtin.command: tar -xf /opt/canteen/cards.tar -C /srv/canteen

@@ -1,0 +1,27 @@
+---
+# The Brightside Gym booking site. Both servers get production values today.
+# Interviewers give this task 20 minutes. Start your timer before you make the first folder.
+#
+#   TODO 1: make inventories/dev/hosts.ini (web1) and inventories/prod/hosts.ini (web2), each with
+#           group_vars/all.yml beside it: dev has gym_env: dev and gym_db: db-dev.gym.internal,
+#           prod has gym_env: prod and gym_db: db-prod.gym.internal. Each hosts.ini keeps the
+#           [all:vars] login lines of the fleet. Then delete the flat hosts.ini.
+#   TODO 2: this play sets no environment value: remove the vars: block.
+#   TODO 3: the first task refuses a prod run unless -e confirm_prod=yes is given; a dev run needs no confirm.
+- name: Set up the Brightside Gym booking site
+  hosts: web
+  become: true
+  vars:
+    gym_env: prod
+    gym_db: db-prod.gym.internal
+  tasks:
+    - name: The gym folder exists
+      ansible.builtin.file:
+        path: /etc/gym
+        state: directory
+        mode: "0755"
+    - name: The environment file is in place
+      ansible.builtin.copy:
+        content: "env={{ gym_env }}\ndb={{ gym_db }}\n"
+        dest: /etc/gym/env.conf
+        mode: "0644"

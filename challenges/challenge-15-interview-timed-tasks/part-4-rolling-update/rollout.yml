@@ -1,0 +1,25 @@
+---
+# Lantern Cinema: release 2 for the three ticket servers. Interviewers give this task 25 minutes.
+# Do not run this play before you have changed it: today it changes all three servers at once,
+# restarts on every run, and ignores web2's full disk.
+#
+#   TODO 1: one server per batch (serial: 1), and write the stop rule down: max_fail_percentage: 0.
+#   TODO 2: before any change, fail a server where /var/lib/tickets/disk-full exists
+#           (a stat task and an assert task, in pre_tasks:).
+#   TODO 3: restart only after a real change: the config task notifies a handler
+#           that runs /usr/local/bin/tickets-restart.
+#
+# Run it with:
+#   node toolkit/ansible.mjs ansible-playbook -i challenges/challenge-15-interview-timed-tasks/part-4-rolling-update/inventory.ini challenges/challenge-15-interview-timed-tasks/part-4-rolling-update/rollout.yml
+- name: Roll out ticket release 2
+  hosts: web
+  become: true
+  tasks:
+    - name: The config names release 2
+      ansible.builtin.copy:
+        content: "release=2\n"
+        dest: /etc/tickets/app.conf
+        mode: "0644"
+
+    - name: Restart the ticket service
+      ansible.builtin.command: /usr/local/bin/tickets-restart

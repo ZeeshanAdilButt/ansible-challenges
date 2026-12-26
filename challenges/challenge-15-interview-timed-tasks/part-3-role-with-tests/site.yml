@@ -1,0 +1,16 @@
+---
+# Given. Do not edit this play. It uses a role that does not exist yet. Interviewers give this task 30 minutes.
+#
+#   TODO: write the role roles/motd/ (next to this file):
+#     defaults/main.yml   motd_clinic: Riverside Clinic, motd_contact: desk 104
+#     templates/motd.j2   three lines: "Riverside Clinic server HOST", "System: OS VERSION" from facts,
+#                         and "On call: CONTACT"
+#     tasks/main.yml      writes /etc/motd from the template (owner root, mode 0644) and notifies a handler
+#     handlers/main.yml   runs /usr/local/bin/banner-changed (prepare.yml puts it there)
+#     tests/test.yml      applies the role, reads /etc/motd back (stat and slurp) and asserts its mode and content
+#   web2 gets "night desk 210" from host_vars/web2.yml: do not edit the role for it.
+- name: Show the clinic banner on every server
+  hosts: web
+  become: true
+  roles:
+    - motd

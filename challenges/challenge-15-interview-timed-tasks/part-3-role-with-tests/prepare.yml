@@ -1,0 +1,16 @@
+---
+# Given. Do not edit. It puts the script the handler calls on web1 and web2.
+# The script writes one line per call, so the log counts handler runs.
+- name: Give the web hosts the banner script
+  hosts: web
+  become: true
+  gather_facts: false
+  tasks:
+    - name: The banner script is in place
+      ansible.builtin.copy:
+        dest: /usr/local/bin/banner-changed
+        mode: "0755"
+        content: |
+          #!/bin/sh
+          # Records that the login banner changed. The clinic's audit asks for one line per change.
+          echo "banner changed" >> /var/log/banner-changes.log

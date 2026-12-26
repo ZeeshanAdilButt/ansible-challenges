@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif" fill="currentColor">
+  <title id="t">max_clients meant for each server, and what each server holds after your fix</title>
+  <desc id="d">web1, role default: 40 clients. web1, on the server: 40 clients. web2, host_vars/web2.yml: 80 clients. web2, on the server: 80 clients</desc>
+  <text x="0" y="24" font-size="17" font-weight="600">max_clients meant for each server, and what each server holds after your fix</text>
+  <text x="204" y="65" text-anchor="end" font-size="14">web1, role default</text>
+  <rect x="220" y="51" width="314" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="220" y="51" width="157.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="66" font-size="14">40 clients</text>
+  <text x="204" y="99" text-anchor="end" font-size="14">web1, on the server</text>
+  <rect x="220" y="85" width="314" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="220" y="85" width="157.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="100" font-size="14">40 clients</text>
+  <text x="204" y="133" text-anchor="end" font-size="14">web2, host_vars/web2.yml</text>
+  <rect x="220" y="119" width="314" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="220" y="119" width="314.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="134" font-size="14">80 clients</text>
+  <text x="204" y="167" text-anchor="end" font-size="14">web2, on the server</text>
+  <rect x="220" y="153" width="314" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="220" y="153" width="314.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="168" font-size="14">80 clients</text>
+</svg>
