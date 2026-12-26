@@ -1,0 +1,7 @@
+---
+# The database login of the order page, in plain text. The password is a made-up practice value, not a real secret.
+# TODO 1: split this file into group_vars/web/vars.yml (plain, every name) and group_vars/web/vault.yml
+#         (only vault_bakery_db_password, encrypted with the vault ID prod), then delete this file.
+bakery_db_host: db.sunrise.internal
+bakery_db_user: bakery_app
+bakery_db_password: crumb-practice-db-pass-0042

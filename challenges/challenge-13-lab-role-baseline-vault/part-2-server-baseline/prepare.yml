@@ -1,0 +1,51 @@
+---
+# Given. Do not edit. It makes what the checklist starts from, as the desktop lab's setup does.
+#
+# On the control node (the control container), in this folder:
+#   keys/rosa, keys/rosa.pub, keys/kofi, keys/kofi.pub   two practice key pairs, made here and used nowhere else.
+#                                                        keys/ is ignored by Git (see .gitignore). Never commit it.
+#   files/site.tar.gz                                    the site archive, packed from files/site/.
+# On web1 and web2: the cron package and the cleanup script /usr/local/bin/bakery-clean.
+- name: Make the practice keys and the site archive on the control node
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: The keys folder exists
+      ansible.builtin.file:
+        path: "{{ playbook_dir }}/keys"
+        state: directory
+        mode: "0700"
+
+    - name: Each baker has a practice key pair (no passphrase, practice only)
+      ansible.builtin.command:
+        argv: [ssh-keygen, -q, -t, ed25519, -N, "", -C, "{{ item }}@sunrise-practice", -f, "{{ playbook_dir }}/keys/{{ item }}"]
+        creates: "{{ playbook_dir }}/keys/{{ item }}"
+      loop: [rosa, kofi]
+
+    - name: The site archive exists
+      ansible.builtin.command:
+        argv: [tar, -czf, files/site.tar.gz, -C, files/site, index.html, menu.html]
+        chdir: "{{ playbook_dir }}"
+        creates: "{{ playbook_dir }}/files/site.tar.gz"
+
+- name: Give the web hosts the cron package and the cleanup script
+  hosts: web
+  become: true
+  gather_facts: false
+  tasks:
+    - name: The cron package is installed (about 0.1 MB from deb.debian.org)
+      ansible.builtin.apt:
+        name: cron
+        state: present
+
+    - name: The cleanup script is in place
+      ansible.builtin.copy:
+        dest: /usr/local/bin/bakery-clean
+        mode: "0755"
+        content: |
+          #!/bin/sh
+          # Removes order files older than 7 days. Safe to run at any time.
+          mkdir -p /srv/bakery/orders
+          find /srv/bakery/orders -type f -mtime +7 -delete
+          echo "cleaned $(date +%F)" >> /var/log/bakery-clean.log

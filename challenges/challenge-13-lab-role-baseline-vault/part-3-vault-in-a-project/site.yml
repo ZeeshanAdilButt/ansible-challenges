@@ -1,0 +1,31 @@
+---
+# Connects the order page to its database. It leaks the password twice: in the debug line,
+# and in the --diff of db.conf.
+#
+#   TODO 2: the debug task names only the user and the host, never the password.
+#   TODO 4: the task that writes db.conf gets no_log: true (a task keyword, at the same indent as name:)
+#           and mode "0600", so only root can read the file.
+- name: Connect the Sunrise Bakery order page to its database
+  hosts: web
+  become: true
+  tasks:
+    - name: The bakery folder exists
+      ansible.builtin.file:
+        path: /etc/bakery
+        state: directory
+        mode: "0755"
+
+    - name: Show the database login
+      ansible.builtin.debug:
+        msg: "Connecting as {{ bakery_db_user }} with {{ bakery_db_password }}"
+
+    - name: The database settings are written
+      ansible.builtin.copy:
+        content: |
+          host={{ bakery_db_host }}
+          user={{ bakery_db_user }}
+          password={{ bakery_db_password }}
+        dest: /etc/bakery/db.conf
+        owner: root
+        group: root
+        mode: "0644"

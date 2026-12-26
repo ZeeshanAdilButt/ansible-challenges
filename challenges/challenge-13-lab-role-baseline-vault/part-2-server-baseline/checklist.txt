@@ -1,0 +1,8 @@
+New server checklist of Sunrise Bakery, done by hand until now
+1. Make the group bakers.
+2. Make the users rosa and kofi, in the group bakers, with the shell /bin/bash.
+3. Put each baker's public key from keys/ (in this folder) in their authorized_keys.
+4. Let the bakers run /usr/local/bin/bakery-clean as root, and nothing else.
+5. Stop root from logging in over SSH.
+6. Run /usr/local/bin/bakery-clean every night at 03:00.
+7. Unpack the site from files/site.tar.gz into /srv/site.

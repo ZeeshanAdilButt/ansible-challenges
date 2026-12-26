@@ -1,0 +1,17 @@
+---
+# The Sunrise Bakery checklist (checklist.txt) as one playbook. Run prepare.yml first.
+# Add the tasks in four passes, and run this playbook after each pass:
+#
+#   TODO 1: the group bakers; the users rosa and kofi in it (append: true, shell /bin/bash), with a loop;
+#           a .ssh folder each baker owns (0700); and authorized_keys (0600, owned by the baker) holding
+#           the baker's PUBLIC key from keys/<name>.pub, read with lookup('file', ...). Never the private half.
+#   TODO 2: /etc/sudoers.d/bakers (root, mode "0440") that lets the group run /usr/local/bin/bakery-clean as root
+#           and nothing else, written by a task with validate: /usr/sbin/visudo -cf %s
+#   TODO 3: one PermitRootLogin line in /etc/ssh/sshd_config, PermitRootLogin no, with ansible.builtin.lineinfile,
+#           a regexp that also finds the commented default, and validate: /usr/sbin/sshd -t -f %s
+#   TODO 4: a cron task named "bakery cleanup" that runs /usr/local/bin/bakery-clean at 03:00 every night,
+#           the folder /srv/site, and files/site.tar.gz unpacked into it with ansible.builtin.unarchive.
+- name: Give a new Sunrise Bakery server its baseline
+  hosts: web
+  become: true
+  tasks: []

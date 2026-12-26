@@ -1,0 +1,26 @@
+---
+# Given. Do not edit. The flat playbook Sunrise Bakery runs today: values, tasks and the handler in one play.
+# It is the starting point. Your job is to move its work into the role bakery.
+- name: Set up the Sunrise Bakery order page
+  hosts: web
+  become: true
+  vars:
+    bakery_port: 8080
+    bakery_greeting: Fresh bread every morning
+  tasks:
+    - name: The bakery folder exists
+      ansible.builtin.file:
+        path: /etc/bakery
+        state: directory
+        mode: "0755"
+
+    - name: The bakery config is written
+      ansible.builtin.template:
+        src: bakery.conf.j2
+        dest: /etc/bakery/bakery.conf
+        mode: "0644"
+      notify: Reload bakery
+
+  handlers:
+    - name: Reload bakery
+      ansible.builtin.shell: echo "reloaded with {{ bakery_greeting }}" >> /var/log/bakery-reload.log

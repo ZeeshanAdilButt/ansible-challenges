@@ -1,0 +1,16 @@
+---
+# The play that uses your role. Write the role first:
+#
+#   TODO 1: make the role skeleton with ansible-galaxy role init (see the README), then move the work of
+#           playbook.yml into roles/bakery: the two values into defaults/main.yml (bakery_port: 8080 and
+#           bakery_greeting: Fresh bread every morning), the two tasks into tasks/main.yml (a plain list,
+#           no hosts: line), the handler Reload bakery into handlers/main.yml, and bakery.conf.j2 into templates/.
+#   TODO 2: this play uses the role (a roles: list). Name no port here. Give web2 port 8081 in host_vars/web2.yml.
+#   TODO 3: roles/bakery/tests/test.yml applies the role, then proves with ansible.builtin.stat,
+#           ansible.builtin.slurp and ansible.builtin.assert that /etc/bakery/bakery.conf exists with mode 0644
+#           and holds this host's own port and greeting.
+#   TODO 4: group_vars/web.yml gives every web host the greeting: Warm rolls from seven. Do not edit the role for it.
+- name: Set up the Sunrise Bakery order page
+  hosts: web
+  become: true
+  tasks: []

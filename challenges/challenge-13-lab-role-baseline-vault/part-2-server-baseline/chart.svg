@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 302" width="640" height="302" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif" fill="currentColor">
+  <title id="t">Baseline checks that passed per web host, and changes in the second run</title>
+  <desc id="d">web1: key logins: 2 count. web2: key logins: 2 count. web1: PermitRootLogin lines: 1 count. web2: PermitRootLogin lines: 1 count. web1: cleanup jobs: 1 count. web2: cleanup jobs: 1 count. second run: changed: 0 count</desc>
+  <text x="0" y="24" font-size="17" font-weight="600">Baseline checks that passed per web host, and changes in the second run</text>
+  <text x="228" y="65" text-anchor="end" font-size="14">web1: key logins</text>
+  <rect x="244" y="51" width="290" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="244" y="51" width="290.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="66" font-size="14">2 count</text>
+  <text x="228" y="99" text-anchor="end" font-size="14">web2: key logins</text>
+  <rect x="244" y="85" width="290" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="244" y="85" width="290.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="100" font-size="14">2 count</text>
+  <text x="228" y="133" text-anchor="end" font-size="14">web1: PermitRootLogin lines</text>
+  <rect x="244" y="119" width="290" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="244" y="119" width="145.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="134" font-size="14">1 count</text>
+  <text x="228" y="167" text-anchor="end" font-size="14">web2: PermitRootLogin lines</text>
+  <rect x="244" y="153" width="290" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="244" y="153" width="145.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="168" font-size="14">1 count</text>
+  <text x="228" y="201" text-anchor="end" font-size="14">web1: cleanup jobs</text>
+  <rect x="244" y="187" width="290" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="244" y="187" width="145.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="202" font-size="14">1 count</text>
+  <text x="228" y="235" text-anchor="end" font-size="14">web2: cleanup jobs</text>
+  <rect x="244" y="221" width="290" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="244" y="221" width="145.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="236" font-size="14">1 count</text>
+  <text x="228" y="269" text-anchor="end" font-size="14">second run: changed</text>
+  <rect x="244" y="255" width="290" height="20" rx="3" fill="currentColor" fill-opacity="0.08"/>
+  <rect x="244" y="255" width="0.0" height="20" rx="3" fill="currentColor" fill-opacity="0.7"/>
+  <text x="544" y="270" font-size="14">0 count</text>
+</svg>
